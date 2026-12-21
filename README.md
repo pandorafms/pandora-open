@@ -99,7 +99,7 @@ To access Pandora Open Container (return with `exit`):
 
 <pre bash>
 docker exec -it pandora-pandora-open-1 bash
-<pre>
+</pre>
 
 By default it uses `8081/tcp` port for Pandora Open Web Console:
 
