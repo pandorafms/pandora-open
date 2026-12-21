@@ -41,17 +41,79 @@ Pandora Open doesn't care about your vendor or your platform. It’s built to be
 
 ## How to install Pandora Open
 
-### Using docker
+### Using Docker Compose
 
-Using docker
+#### Installing Docker Compose in Ubuntu
+
+Tested in Ubuntu 22.04, 24.04, 26.04:
+
+<pre bash>
+sudo apt-get update -y
+sudo apt-get install docker-compose-v2 -y
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+</pre>
+
+Checking Docker Compose installation (optional):
+
+<pre bash>
+docker run hello-world
+docker compose version
+</pre>
+
+Goto [Pandora Open installation](#installing-pandora-open).
+
+#### Installing Docker Compose in Rocky Linux 
+
+Tested in Rocky Linux 9.7, 9.9:
+
+<pre bash>
+sudo dnf update -y
+sudo dnf -y install dnf-plugins-core
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rocky/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+</pre>
+
+Checking Docker Compose installation (optional):
+
+<pre bash>
+docker run hello-world
+docker compose version
+</pre>
+
+Goto [Pandora Open installation](#installing-pandora-open).
+
+#### Installing Pandora Open
 
 <pre bash>
 mkdir $HOME/pandora; cd $HOME/pandora
 curl -fSsL -O https://raw.githubusercontent.com/pandorafms/pandora-open/main/extra/docker/docker-compose.yml
-docker compose -f docker-compose.yml up
+docker compose -f docker-compose.yml up -d
 </pre>
 
-By default it uses 8081/tcp port for Pandora Console
+To access Pandora Open Container (return with `exit`):
+
+<pre bash>
+docker exec -it pandora-pandora-open-1 bash
+<pre>
+
+By default it uses `8081/tcp` port for Pandora Open Web Console:
+
+```
+http://localhost:8081/
+```
+
+Default user: `admin`/`pandora`.
+
+To stop and **remove** Pandora Open's container:
+
+<pre bash>
+docker compose -f docker-compose.yml down -v
+</pre>
 
 ### From the repository
 
